@@ -12,6 +12,7 @@ import { Loader2, AlertCircle, ToggleRight, ToggleLeft, LogOut } from 'lucide-re
 import { useAuth } from '../context/AuthContext';
 import FavoriteLocations from '../components/FavoriteLocations';
 import WeatherAlerts, { generateAlertsFromWeather, WeatherAlert } from '../components/WeatherAlerts';
+import SuggestedLocations from '../components/SuggestedLocations';
 
 const Dashboard: React.FC = () => {
     const [data, setData] = useState<WeatherData | null>(null);
@@ -185,6 +186,12 @@ const Dashboard: React.FC = () => {
                         theme={theme}
                     />
                 </div>
+
+                {/* Tamil Nadu Suggested Locations */}
+                <SuggestedLocations
+                    onSelectLocation={(loc) => loadWeather(loc)}
+                    theme={theme}
+                />
 
                 {error && (
                     <div className="bg-red-50/90 backdrop-blur border border-red-200 rounded-xl p-4 mb-8 flex items-center text-red-700 animate-in fade-in slide-in-from-top-4 shadow-sm">

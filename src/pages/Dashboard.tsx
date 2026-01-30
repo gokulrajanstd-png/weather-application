@@ -10,6 +10,7 @@ import WeatherDetails from '../../components/WeatherDetails';
 import SearchBar from '../../components/SearchBar';
 import { Loader2, AlertCircle, ToggleRight, ToggleLeft, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import FavoriteLocations from '../components/FavoriteLocations';
 
 const Dashboard: React.FC = () => {
     const [data, setData] = useState<WeatherData | null>(null);
@@ -17,6 +18,7 @@ const Dashboard: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [unit, setUnit] = useState<TemperatureUnit>(TemperatureUnit.CELSIUS);
     const [loadingMsg, setLoadingMsg] = useState<string>(MOCK_LOADING_MESSAGES[0]);
+    const [currentLocation, setCurrentLocation] = useState<string>(DEFAULT_LOCATION);
     const { logout, user } = useAuth();
 
     // Determine current theme based on weather data
@@ -56,6 +58,7 @@ const Dashboard: React.FC = () => {
         try {
             const result = await fetchWeatherData(location);
             setData(result);
+            setCurrentLocation(result.location?.city || location);
         } catch (err) {
             setError((err as Error).message);
         } finally {
@@ -160,12 +163,21 @@ const Dashboard: React.FC = () => {
             {/* Main Content */}
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-                <SearchBar
-                    onSearch={(term) => loadWeather(term)}
-                    onLocate={handleLocate}
-                    isLoading={loading}
-                    theme={theme}
-                />
+                <div className="flex flex-col sm:flex-row sm:items-start gap-4 mb-6">
+                    <div className="flex-1">
+                        <SearchBar
+                            onSearch={(term) => loadWeather(term)}
+                            onLocate={handleLocate}
+                            isLoading={loading}
+                            theme={theme}
+                        />
+                    </div>
+                    <FavoriteLocations
+                        currentLocation={currentLocation}
+                        onSelectLocation={(loc) => loadWeather(loc)}
+                        theme={theme}
+                    />
+                </div>
 
                 {error && (
                     <div className="bg-red-50/90 backdrop-blur border border-red-200 rounded-xl p-4 mb-8 flex items-center text-red-700 animate-in fade-in slide-in-from-top-4 shadow-sm">

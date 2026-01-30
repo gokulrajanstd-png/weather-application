@@ -1,0 +1,7 @@
+{
+  "name": "Copy of ClearWeather",
+  "description": "A comprehensive, real-time weather dashboard providing hyper-local data, forecasts, and historical trends.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

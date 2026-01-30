@@ -11,6 +11,7 @@ import SearchBar from '../../components/SearchBar';
 import { Loader2, AlertCircle, ToggleRight, ToggleLeft, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import FavoriteLocations from '../components/FavoriteLocations';
+import WeatherAlerts, { generateAlertsFromWeather, WeatherAlert } from '../components/WeatherAlerts';
 
 const Dashboard: React.FC = () => {
     const [data, setData] = useState<WeatherData | null>(null);
@@ -25,6 +26,12 @@ const Dashboard: React.FC = () => {
     const theme = useMemo(() => {
         if (!data) return getTheme('sun'); // Default startup theme
         return getTheme(data.current.icon);
+    }, [data]);
+
+    // Generate alerts based on current weather conditions
+    const alerts = useMemo(() => {
+        if (!data) return [];
+        return generateAlertsFromWeather(data);
     }, [data]);
 
     // Load user preferences on mount
@@ -193,6 +200,8 @@ const Dashboard: React.FC = () => {
                     </div>
                 ) : data ? (
                     <div className="space-y-6 animate-in fade-in duration-700 slide-in-from-bottom-4">
+                        {/* Weather Alerts */}
+                        <WeatherAlerts alerts={alerts} theme={theme} />
                         {/* Top Row: Current Weather & Daily Forecast */}
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                             <div className="lg:col-span-2 space-y-6">
